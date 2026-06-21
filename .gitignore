@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+database.db
+build/
+KesehatanMental.spec
+dist/
+uploads/
+.DS_Store
+*.pkl

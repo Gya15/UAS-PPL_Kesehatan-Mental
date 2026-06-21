@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Stress Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="nav-brand">Stress</a>
+            <div class="nav-links">
+                <a href="{{ url_for('download_app') }}" class="nav-link" style="color: var(--primary);"><span style="font-size: 1.2rem;">⬇️</span> Unduh Aplikasi</a>
+                <a href="{{ url_for('home') }}" class="nav-link">Tes Stres</a>
+                <a href="{{ url_for('dashboard') }}" class="nav-link" style="color: var(--primary); font-weight: 700;">Dashboard</a>
+                <a href="{{ url_for('profile') }}" class="nav-link" style="display: flex; align-items: center; gap: 0.5rem;">
+                    {% if current_user.foto_profil and current_user.foto_profil != 'default.png' %}
+                    <img src="{{ url_for('uploaded_file', filename=current_user.foto_profil) }}" alt="Profil" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                    {% else %}
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profil" style="width: 30px; height: 30px; border-radius: 50%;">
+                    {% endif %}
+                    Profil
+                </a>
+                <a href="{{ url_for('logout') }}" class="nav-link btn-logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="header">
+            <h2>Halo, <span class="gradient-text">{{ current_user.username }}</span>!</h2>
+            <p>Pantau perkembangan kesejahteraan mental Anda di sini.</p>
+        </div>
+
+        <div class="glass-panel" style="padding: 1.5rem; text-align: center; border-left: 4px solid var(--primary);">
+            <p style="font-size: 1.2rem; font-style: italic; color: var(--text-main); margin-bottom: 0.5rem;">"{{ quote_text }}"</p>
+            <p style="font-weight: 600; color: var(--text-muted);">&mdash; {{ quote_author }}</p>
+        </div>
+
+        <div class="glass-panel dashboard-panel">
+            <h3>Perkembangan Tingkat Stres</h3>
+            <div class="chart-container">
+                <canvas id="stressChart"></canvas>
+            </div>
+        </div>
+
+        <div class="glass-panel history-panel">
+            <h3>Riwayat Prediksi</h3>
+            <div class="table-responsive">
+                <div class="history-grid" style="display: grid; gap: 1rem;">
+                    {% for h in histories %}
+                    <div class="history-card" style="padding: 1.5rem; background: rgba(255, 255, 255, 0.5); border-radius: 12px; border: 1px solid rgba(0,0,0,0.05); text-align: left;">
+                        <div class="history-date" style="font-weight: 600; color: var(--text-muted); font-size: 0.9rem;">{{ h.timestamp.strftime('%d %B %Y, %H:%M') }}</div>
+                        <div style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+                            <span class="badge badge-{{ h.prediction | lower }}" style="font-size: 1rem; padding: 0.4rem 0.8rem;">Stres {{ h.prediction }}</span>
+                            {% if h.tipe_stres and h.tipe_stres != 'Stres Umum' %}
+                            <span style="background: rgba(14, 165, 233, 0.1); color: var(--primary); padding: 0.4rem 0.8rem; border-radius: 12px; font-size: 0.9rem; font-weight: 600; margin-left: 0.5rem;">
+                                {{ h.tipe_stres }}
+                            </span>
+                            {% endif %}
+                        </div>
+                        <div class="history-details" style="display: flex; gap: 1.5rem; margin-top: 1rem; font-size: 0.9rem; flex-wrap: wrap;">
+                            <div><span>Jam Tidur:</span> <strong>{{ h.jam_tidur }} jam</strong></div>
+                            <div><span>Screen Time:</span> <strong>{{ h.screen_time }} jam</strong></div>
+                            <div><span>Aktivitas:</span> <strong>Level {{ h.aktivitas }}</strong></div>
+                        </div>
+                        {% if h.cerita %}
+                        <div class="history-cerita" style="margin-top: 1rem; padding: 1rem; background: var(--input-bg); border-radius: 8px; font-size: 0.95rem; font-style: italic; border-left: 4px solid var(--primary);">
+                            "{{ h.cerita }}"
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                    <div class="text-center" style="padding: 2rem;">
+                        Belum ada riwayat prediksi. Yuk <a href="{{ url_for('home') }}">cek sekarang</a>!
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const ctx = document.getElementById('stressChart').getContext('2d');
+        const dates = {{ dates| tojson }};
+        const stressValues = {{ stressValues|default (stress_values) | tojson }};
+
+        // 1: Rendah, 2: Sedang, 3: Tinggi
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: 'Tingkat Stres',
+                    data: stressValues,
+                    borderColor: '#8b5cf6',
+                    backgroundColor: 'rgba(139, 92, 246, 0.2)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#3b82f6',
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        min: 0.5,
+                        max: 3.5,
+                        ticks: {
+                            stepSize: 1,
+                            callback: function(value) {
+                                if (value === 1) return 'Rendah';
+                                if (value === 2) return 'Sedang';
+                                if (value === 3) return 'Tinggi';
+                                return '';
+                            },
+                            color: '#64748b'
+                        },
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                    },
+                    x: {
+                        ticks: { color: '#64748b' },
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                let val = context.raw;
+                                if (val === 1) return 'Rendah';
+                                if (val === 2) return 'Sedang';
+                                if (val === 3) return 'Tinggi';
+                                return '';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

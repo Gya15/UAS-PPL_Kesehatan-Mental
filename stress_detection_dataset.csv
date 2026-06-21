@@ -1,0 +1,201 @@
+ID,Jam_Tidur,Screen_Time_Jam,Aktivitas_Harian,Aktivitas_Harian_Numerik,Jumlah_Komunikasi,Kualitas_Tidur,Kualitas_Tidur_Numerik,Skor_Stres,Label_Stres
+1,7.9,8.3,Aktif,4,31,Baik,4,24,Stres Sedang
+2,7.7,5.6,Aktif,4,19,Buruk,2,24,Stres Sedang
+3,2.4,12.3,Tidak ada,1,41,Sangat Buruk,1,40,Stres Tinggi
+4,2.4,8.1,Ringan,2,50,Buruk,2,40,Stres Tinggi
+5,11.6,2.1,Sedang,3,24,Cukup,3,22,Stres Sedang
+6,11.4,1.3,Intensif,5,23,Baik,4,16,Stres Rendah
+7,2.8,13.5,Ringan,2,46,Buruk,2,40,Stres Tinggi
+8,7.5,1.6,Aktif,4,17,Baik,4,18,Stres Rendah
+9,5.3,8.7,Ringan,2,26,Cukup,3,31,Stres Tinggi
+10,3.2,15.0,Ringan,2,0,Sangat Buruk,1,40,Stres Tinggi
+11,11.7,0.8,Intensif,5,18,Cukup,3,18,Stres Rendah
+12,2.3,10.0,Tidak ada,1,47,Sangat Buruk,1,40,Stres Tinggi
+13,5.7,5.8,Ringan,2,23,Buruk,2,31,Stres Tinggi
+14,3.6,11.9,Ringan,2,47,Buruk,2,40,Stres Tinggi
+15,9.2,0.6,Intensif,5,17,Sangat Baik,5,13,Stres Rendah
+16,10.8,2.1,Aktif,4,10,Sangat Baik,5,18,Stres Rendah
+17,4.9,8.7,Ringan,2,42,Buruk,2,36,Stres Tinggi
+18,2.2,14.3,Ringan,2,49,Sangat Buruk,1,40,Stres Tinggi
+19,10.4,0.1,Aktif,4,15,Cukup,3,19,Stres Rendah
+20,9.3,0.9,Sedang,3,24,Baik,4,18,Stres Rendah
+21,3.0,10.9,Ringan,2,0,Sangat Buruk,1,40,Stres Tinggi
+22,7.9,0.2,Sedang,3,12,Sangat Baik,5,18,Stres Rendah
+23,6.5,4.6,Sedang,3,5,Cukup,3,26,Stres Sedang
+24,6.9,3.8,Sedang,3,10,Buruk,2,28,Stres Sedang
+25,5.5,5.3,Ringan,2,27,Buruk,2,32,Stres Tinggi
+26,8.7,2.4,Intensif,5,18,Cukup,3,19,Stres Rendah
+27,9.6,3.5,Sedang,3,22,Sangat Baik,5,18,Stres Rendah
+28,5.2,14.3,Tidak ada,1,48,Sangat Buruk,1,40,Stres Tinggi
+29,7.7,6.6,Aktif,4,5,Buruk,2,28,Stres Sedang
+30,5.0,15.8,Tidak ada,1,50,Buruk,2,40,Stres Tinggi
+31,3.5,8.8,Tidak ada,1,49,Sangat Buruk,1,40,Stres Tinggi
+32,8.8,0.6,Sedang,3,16,Sangat Baik,5,17,Stres Rendah
+33,7.0,5.4,Sedang,3,32,Buruk,2,30,Stres Sedang
+34,9.2,4.0,Intensif,5,16,Sangat Baik,5,17,Stres Rendah
+35,5.2,10.4,Ringan,2,44,Sangat Buruk,1,39,Stres Tinggi
+36,11.3,0.3,Sedang,3,15,Baik,4,19,Stres Rendah
+37,4.3,12.3,Ringan,2,1,Sangat Buruk,1,40,Stres Tinggi
+38,3.4,13.7,Tidak ada,1,42,Sangat Buruk,1,40,Stres Tinggi
+39,5.3,15.0,Tidak ada,1,47,Sangat Buruk,1,40,Stres Tinggi
+40,2.4,15.8,Tidak ada,1,40,Buruk,2,40,Stres Tinggi
+41,3.5,12.8,Ringan,2,45,Buruk,2,40,Stres Tinggi
+42,5.3,8.8,Ringan,2,23,Cukup,3,31,Stres Tinggi
+43,5.4,8.9,Tidak ada,1,44,Buruk,2,37,Stres Tinggi
+44,3.0,15.8,Ringan,2,4,Buruk,2,40,Stres Tinggi
+45,7.1,8.1,Aktif,4,20,Cukup,3,26,Stres Sedang
+46,5.3,6.1,Aktif,4,24,Cukup,3,27,Stres Sedang
+47,9.7,2.2,Intensif,5,23,Cukup,3,19,Stres Rendah
+48,9.7,0.3,Intensif,5,12,Cukup,3,19,Stres Rendah
+49,7.9,0.4,Aktif,4,16,Cukup,3,20,Stres Rendah
+50,6.3,8.9,Ringan,2,17,Baik,4,28,Stres Sedang
+51,8.0,3.6,Sedang,3,9,Sangat Baik,5,20,Stres Rendah
+52,3.9,13.2,Ringan,2,4,Sangat Buruk,1,40,Stres Tinggi
+53,4.0,14.3,Tidak ada,1,40,Sangat Buruk,1,40,Stres Tinggi
+54,6.3,8.6,Aktif,4,28,Buruk,2,30,Stres Sedang
+55,2.4,15.7,Ringan,2,3,Buruk,2,40,Stres Tinggi
+56,10.9,2.0,Sedang,3,17,Sangat Baik,5,17,Stres Rendah
+57,10.6,2.9,Aktif,4,19,Baik,4,19,Stres Rendah
+58,6.4,4.5,Sedang,3,10,Baik,4,24,Stres Sedang
+59,4.1,13.9,Tidak ada,1,41,Buruk,2,40,Stres Tinggi
+60,7.7,2.6,Intensif,5,11,Cukup,3,20,Stres Rendah
+61,4.4,10.4,Tidak ada,1,1,Buruk,2,38,Stres Tinggi
+62,7.0,8.1,Sedang,3,35,Buruk,2,30,Stres Sedang
+63,4.0,13.3,Ringan,2,0,Buruk,2,40,Stres Tinggi
+64,7.6,8.2,Ringan,2,11,Cukup,3,28,Stres Sedang
+65,8.6,2.3,Sedang,3,10,Sangat Baik,5,18,Stres Rendah
+66,4.6,10.2,Ringan,2,3,Sangat Buruk,1,39,Stres Tinggi
+67,7.7,6.3,Sedang,3,23,Baik,4,23,Stres Sedang
+68,11.9,3.2,Intensif,5,8,Sangat Baik,5,16,Stres Rendah
+69,7.8,6.2,Aktif,4,35,Baik,4,24,Stres Sedang
+70,8.5,2.4,Sedang,3,13,Sangat Baik,5,18,Stres Rendah
+71,2.4,8.5,Ringan,2,2,Sangat Buruk,1,40,Stres Tinggi
+72,11.5,2.6,Sedang,3,16,Cukup,3,22,Stres Sedang
+73,3.8,13.0,Ringan,2,49,Sangat Buruk,1,40,Stres Tinggi
+74,10.9,0.2,Intensif,5,23,Sangat Baik,5,13,Stres Rendah
+75,11.4,0.3,Sedang,3,16,Sangat Baik,5,15,Stres Rendah
+76,4.6,15.7,Ringan,2,50,Buruk,2,40,Stres Tinggi
+77,3.9,12.4,Tidak ada,1,42,Sangat Buruk,1,40,Stres Tinggi
+78,5.5,11.5,Ringan,2,2,Buruk,2,37,Stres Tinggi
+79,7.3,5.5,Aktif,4,32,Baik,4,23,Stres Sedang
+80,10.5,1.4,Aktif,4,22,Sangat Baik,5,16,Stres Rendah
+81,3.6,9.2,Tidak ada,1,4,Sangat Buruk,1,40,Stres Tinggi
+82,3.5,13.8,Ringan,2,45,Sangat Buruk,1,40,Stres Tinggi
+83,9.8,0.1,Sedang,3,25,Baik,4,19,Stres Rendah
+84,2.8,13.7,Ringan,2,2,Sangat Buruk,1,40,Stres Tinggi
+85,7.6,3.7,Aktif,4,15,Cukup,3,22,Stres Sedang
+86,9.2,4.0,Intensif,5,25,Cukup,3,20,Stres Rendah
+87,5.7,3.4,Aktif,4,6,Buruk,2,28,Stres Sedang
+88,6.0,7.9,Ringan,2,12,Buruk,2,32,Stres Tinggi
+89,4.3,9.3,Tidak ada,1,2,Sangat Buruk,1,40,Stres Tinggi
+90,7.7,4.3,Ringan,2,26,Buruk,2,26,Stres Sedang
+91,3.6,8.9,Tidak ada,1,50,Buruk,2,40,Stres Tinggi
+92,5.8,5.0,Sedang,3,15,Cukup,3,26,Stres Sedang
+93,6.0,7.1,Sedang,3,28,Buruk,2,32,Stres Tinggi
+94,11.7,3.4,Sedang,3,21,Baik,4,21,Stres Sedang
+95,3.2,13.5,Tidak ada,1,45,Buruk,2,40,Stres Tinggi
+96,11.1,1.6,Sedang,3,14,Sangat Baik,5,17,Stres Rendah
+97,7.7,8.1,Ringan,2,25,Cukup,3,28,Stres Sedang
+98,7.8,4.2,Ringan,2,24,Buruk,2,26,Stres Sedang
+99,8.1,0.4,Intensif,5,25,Cukup,3,18,Stres Rendah
+100,6.5,4.5,Aktif,4,27,Buruk,2,27,Stres Sedang
+101,9.2,0.8,Aktif,4,10,Sangat Baik,5,16,Stres Rendah
+102,7.9,2.6,Intensif,5,8,Cukup,3,20,Stres Rendah
+103,7.1,6.4,Ringan,2,7,Baik,4,27,Stres Sedang
+104,5.8,4.9,Aktif,4,7,Buruk,2,29,Stres Sedang
+105,3.6,10.4,Ringan,2,43,Buruk,2,40,Stres Tinggi
+106,5.2,4.5,Ringan,2,19,Buruk,2,30,Stres Sedang
+107,7.2,4.8,Sedang,3,26,Cukup,3,25,Stres Sedang
+108,5.1,6.6,Sedang,3,28,Cukup,3,30,Stres Sedang
+109,11.8,3.7,Sedang,3,18,Baik,4,20,Stres Rendah
+110,5.9,4.3,Aktif,4,24,Baik,4,23,Stres Sedang
+111,2.7,12.4,Ringan,2,49,Buruk,2,40,Stres Tinggi
+112,7.8,2.6,Aktif,4,10,Cukup,3,22,Stres Sedang
+113,2.3,15.3,Tidak ada,1,4,Buruk,2,40,Stres Tinggi
+114,10.6,3.4,Sedang,3,15,Cukup,3,22,Stres Sedang
+115,8.0,6.7,Ringan,2,19,Cukup,3,25,Stres Sedang
+116,9.3,1.4,Sedang,3,15,Cukup,3,21,Stres Sedang
+117,7.2,5.8,Sedang,3,29,Buruk,2,28,Stres Sedang
+118,6.8,4.8,Aktif,4,31,Buruk,2,26,Stres Sedang
+119,7.8,2.5,Sedang,3,10,Cukup,3,22,Stres Sedang
+120,7.7,6.5,Aktif,4,27,Cukup,3,24,Stres Sedang
+121,2.8,13.5,Ringan,2,42,Sangat Buruk,1,40,Stres Tinggi
+122,6.6,7.4,Aktif,4,33,Buruk,2,30,Stres Sedang
+123,7.7,8.2,Ringan,2,29,Cukup,3,29,Stres Sedang
+124,4.9,10.3,Ringan,2,50,Sangat Buruk,1,40,Stres Tinggi
+125,10.5,3.8,Sedang,3,16,Sangat Baik,5,19,Stres Rendah
+126,8.2,2.7,Intensif,5,10,Baik,4,18,Stres Rendah
+127,6.8,7.5,Ringan,2,29,Buruk,2,31,Stres Tinggi
+128,7.5,3.3,Sedang,3,29,Buruk,2,26,Stres Sedang
+129,6.4,7.5,Ringan,2,35,Cukup,3,31,Stres Tinggi
+130,5.0,14.6,Tidak ada,1,48,Buruk,2,40,Stres Tinggi
+131,3.9,13.3,Tidak ada,1,45,Sangat Buruk,1,40,Stres Tinggi
+132,8.4,0.9,Sedang,3,25,Cukup,3,21,Stres Sedang
+133,8.4,1.8,Aktif,4,13,Baik,4,18,Stres Rendah
+134,5.7,7.8,Aktif,4,21,Cukup,3,29,Stres Sedang
+135,7.9,4.7,Aktif,4,21,Cukup,3,22,Stres Sedang
+136,4.4,15.2,Tidak ada,1,45,Sangat Buruk,1,40,Stres Tinggi
+137,11.4,0.0,Intensif,5,11,Sangat Baik,5,13,Stres Rendah
+138,11.4,1.7,Sedang,3,25,Sangat Baik,5,17,Stres Rendah
+139,6.0,7.2,Aktif,4,9,Buruk,2,30,Stres Sedang
+140,8.8,2.5,Aktif,4,14,Sangat Baik,5,17,Stres Rendah
+141,7.5,4.7,Aktif,4,20,Baik,4,20,Stres Rendah
+142,7.4,4.6,Aktif,4,8,Cukup,3,23,Stres Sedang
+143,11.4,1.5,Aktif,4,19,Cukup,3,19,Stres Rendah
+144,11.5,3.0,Intensif,5,18,Cukup,3,19,Stres Rendah
+145,11.5,1.8,Sedang,3,15,Cukup,3,21,Stres Sedang
+146,4.7,9.4,Ringan,2,43,Sangat Buruk,1,39,Stres Tinggi
+147,9.7,3.5,Sedang,3,13,Baik,4,21,Stres Sedang
+148,7.9,2.6,Intensif,5,24,Baik,4,17,Stres Rendah
+149,7.2,4.2,Sedang,3,7,Baik,4,23,Stres Sedang
+150,8.7,0.5,Intensif,5,17,Baik,4,16,Stres Rendah
+151,3.8,10.2,Ringan,2,50,Sangat Buruk,1,40,Stres Tinggi
+152,5.3,13.0,Ringan,2,1,Sangat Buruk,1,40,Stres Tinggi
+153,10.4,2.1,Sedang,3,13,Baik,4,20,Stres Rendah
+154,5.0,9.5,Tidak ada,1,46,Buruk,2,39,Stres Tinggi
+155,3.0,14.3,Ringan,2,45,Buruk,2,40,Stres Tinggi
+156,6.9,4.6,Aktif,4,19,Baik,4,22,Stres Sedang
+157,5.7,4.2,Ringan,2,6,Buruk,2,31,Stres Tinggi
+158,9.4,1.1,Sedang,3,18,Cukup,3,20,Stres Rendah
+159,2.4,14.1,Tidak ada,1,47,Buruk,2,40,Stres Tinggi
+160,6.1,6.4,Sedang,3,24,Baik,4,26,Stres Sedang
+161,4.3,11.9,Tidak ada,1,2,Buruk,2,39,Stres Tinggi
+162,7.8,6.7,Aktif,4,32,Buruk,2,28,Stres Sedang
+163,2.3,13.8,Ringan,2,42,Buruk,2,40,Stres Tinggi
+164,3.0,11.0,Tidak ada,1,42,Buruk,2,40,Stres Tinggi
+165,10.3,2.3,Sedang,3,10,Sangat Baik,5,18,Stres Rendah
+166,9.8,0.8,Aktif,4,13,Sangat Baik,5,16,Stres Rendah
+167,7.5,8.5,Aktif,4,22,Buruk,2,27,Stres Sedang
+168,6.4,8.4,Aktif,4,10,Baik,4,26,Stres Sedang
+169,10.6,2.9,Intensif,5,23,Cukup,3,20,Stres Rendah
+170,7.6,3.1,Aktif,4,34,Cukup,3,23,Stres Sedang
+171,5.2,5.4,Aktif,4,19,Cukup,3,27,Stres Sedang
+172,11.2,1.2,Intensif,5,11,Cukup,3,20,Stres Rendah
+173,7.4,7.0,Aktif,4,24,Cukup,3,25,Stres Sedang
+174,3.4,13.3,Tidak ada,1,50,Sangat Buruk,1,40,Stres Tinggi
+175,5.5,8.6,Ringan,2,30,Buruk,2,34,Stres Tinggi
+176,2.9,10.0,Tidak ada,1,41,Buruk,2,40,Stres Tinggi
+177,5.6,3.3,Sedang,3,5,Baik,4,25,Stres Sedang
+178,5.7,5.6,Aktif,4,14,Buruk,2,30,Stres Sedang
+179,8.6,2.2,Aktif,4,21,Sangat Baik,5,16,Stres Rendah
+180,11.0,3.2,Sedang,3,11,Cukup,3,23,Stres Sedang
+181,4.2,14.6,Tidak ada,1,48,Sangat Buruk,1,40,Stres Tinggi
+182,3.2,10.7,Tidak ada,1,40,Buruk,2,40,Stres Tinggi
+183,5.4,3.8,Sedang,3,16,Buruk,2,29,Stres Sedang
+184,5.0,5.1,Sedang,3,32,Cukup,3,30,Stres Sedang
+185,10.2,0.1,Sedang,3,14,Cukup,3,21,Stres Sedang
+186,2.1,9.8,Tidak ada,1,43,Sangat Buruk,1,40,Stres Tinggi
+187,5.0,11.3,Ringan,2,50,Buruk,2,39,Stres Tinggi
+188,5.2,8.0,Sedang,3,33,Baik,4,29,Stres Sedang
+189,8.7,3.6,Intensif,5,25,Cukup,3,21,Stres Sedang
+190,2.0,11.6,Ringan,2,44,Sangat Buruk,1,40,Stres Tinggi
+191,7.8,3.1,Aktif,4,17,Cukup,3,22,Stres Sedang
+192,8.9,3.0,Sedang,3,8,Baik,4,22,Stres Sedang
+193,9.0,2.4,Sedang,3,15,Cukup,3,22,Stres Sedang
+194,3.9,10.8,Ringan,2,46,Buruk,2,40,Stres Tinggi
+195,7.3,5.3,Sedang,3,13,Buruk,2,27,Stres Sedang
+196,8.5,1.1,Aktif,4,10,Cukup,3,20,Stres Rendah
+197,3.4,12.0,Ringan,2,1,Buruk,2,40,Stres Tinggi
+198,2.5,14.5,Ringan,2,2,Sangat Buruk,1,40,Stres Tinggi
+199,6.0,5.7,Aktif,4,11,Baik,4,25,Stres Sedang
+200,3.5,9.5,Tidak ada,1,43,Buruk,2,40,Stres Tinggi

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Akun - Stress Detection</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .profile-sidebar {
+            text-align: center;
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            margin-bottom: 1rem;
+            background: #fff;
+        }
+        .section-title {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            border-bottom: 2px solid rgba(14, 165, 233, 0.2);
+            padding-bottom: 0.5rem;
+        }
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.1);
+            font-family: inherit;
+            background: var(--input-bg);
+            resize: vertical;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="nav-brand">Stress</a>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Tes Stres</a>
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('profile') }}" class="nav-link" style="color: var(--primary); font-weight: 700;">Profil</a>
+                <a href="{{ url_for('logout') }}" class="nav-link btn-logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="header" style="margin-top: 2rem;">
+            <h2>Pengaturan Akun</h2>
+            <p>Lengkapi profil Anda agar AI dapat memberikan saran yang lebih personal.</p>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="glass-panel profile-container">
+            <!-- Sidebar: Foto & Ringkasan -->
+            <div class="profile-sidebar">
+                {% if current_user.foto_profil and current_user.foto_profil != 'default.png' %}
+                <img src="{{ url_for('uploaded_file', filename=current_user.foto_profil) }}" alt="Foto Profil" class="profile-pic">
+                {% else %}
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Foto Profil Default" class="profile-pic">
+                {% endif %}
+                <h3 style="margin-bottom: 0.5rem;">@{{ current_user.username }}</h3>
+                <p class="helper-text" style="margin-bottom: 1.5rem;">Bergabung untuk keseimbangan mental</p>
+            </div>
+
+            <!-- Form Data Lengkap -->
+            <form method="POST" enctype="multipart/form-data">
+                <h4 class="section-title">Foto Profil</h4>
+                <div class="input-group" style="margin-bottom: 1.5rem;">
+                    <input type="file" name="foto_profil" accept="image/*" style="padding: 0.5rem;">
+                    <span class="helper-text">Pilih gambar untuk mengganti foto profil (opsional).</span>
+                </div>
+
+                <h4 class="section-title">Biodata Diri</h4>
+                <div class="form-grid" style="margin-bottom: 1.5rem;">
+                    <div class="input-group full-width">
+                        <label>Nama Lengkap</label>
+                        <input type="text" name="nama_lengkap" value="{{ current_user.nama_lengkap or '' }}" placeholder="Contoh: Budi Santoso">
+                    </div>
+                    <div class="input-group">
+                        <label>Tanggal Lahir</label>
+                        <input type="date" name="tanggal_lahir" value="{{ current_user.tanggal_lahir or '' }}">
+                    </div>
+                    <div class="input-group">
+                        <label>Pekerjaan</label>
+                        <input type="text" name="pekerjaan" value="{{ current_user.pekerjaan or '' }}" placeholder="Contoh: Mahasiswa / Karyawan">
+                    </div>
+                </div>
+
+                <h4 class="section-title">Personalisasi AI (Preferensi Anda)</h4>
+                <p class="helper-text" style="margin-bottom: 1rem;">Data ini akan digunakan oleh AI untuk memberikan saran kesehatan mental yang paling cocok dengan gaya hidup Anda.</p>
+                <div class="input-group full-width" style="margin-bottom: 1rem;">
+                    <label>Hobi & Minat</label>
+                    <textarea name="hobi" placeholder="Contoh: Membaca buku fiksi, bersepeda di pagi hari, bermain game RPG">{{ current_user.hobi or '' }}</textarea>
+                </div>
+                <div class="input-group full-width" style="margin-bottom: 1rem;">
+                    <label>Hal yang Disukai</label>
+                    <textarea name="kesukaan" placeholder="Contoh: Suasana tenang, makanan manis, kucing">{{ current_user.kesukaan or '' }}</textarea>
+                </div>
+                <div class="input-group full-width" style="margin-bottom: 1rem;">
+                    <label>Hal yang TIDAK Disukai (Dihindari)</label>
+                    <textarea name="tidak_disuka" placeholder="Contoh: Tempat ramai/bising, olahraga berat, cuaca panas">{{ current_user.tidak_disuka or '' }}</textarea>
+                </div>
+
+                <div class="form-actions full-width" style="margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="width: 100%;">Simpan Profil</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

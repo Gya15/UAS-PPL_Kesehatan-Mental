@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Detection</title>
+    <meta name="description"
+        content="Deteksi tingkat stres Anda berdasarkan pola tidur dan aktivitas harian dengan teknologi AI.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="nav-brand">Stress</a>
+            <div class="nav-links">
+                <a href="{{ url_for('download_app') }}" class="nav-link" style="color: var(--primary);"><span style="font-size: 1.2rem;">⬇️</span> Unduh Aplikasi</a>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('profile') }}" class="nav-link" style="display: flex; align-items: center; gap: 0.5rem;">
+                    {% if current_user.foto_profil and current_user.foto_profil != 'default.png' %}
+                    <img src="{{ url_for('uploaded_file', filename=current_user.foto_profil) }}" alt="Profil" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                    {% else %}
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profil" style="width: 30px; height: 30px; border-radius: 50%;">
+                    {% endif %}
+                    Profil
+                </a>
+                <a href="{{ url_for('logout') }}" class="nav-link btn-logout">Logout</a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+                <a href="{{ url_for('register') }}" class="nav-link btn-signup">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="header">
+            <h1>Deteksi stres</h1>
+            <p>Ketahui tingkat stres Anda berdasarkan gaya hidup dan aktivitas <sehari-hari></sehari-hari>.</p>
+            {% if not current_user.is_authenticated %}
+            <div class="auth-notice">
+                <p>💡 <a href="{{ url_for('login') }}">Login sekarang</a> untuk menyimpan riwayat dan mendapatkan
+                    analisis mendalam (saran & penjelasan).</p>
+            </div>
+            {% endif %}
+        </header>
+
+        <div class="glass-panel">
+            <form id="prediction-form" class="form-grid">
+
+                <div class="input-group">
+                    <label for="jam_tidur">Jam Tidur (per hari)</label>
+                    <input type="number" step="0.1" id="jam_tidur" name="jam_tidur" placeholder="Contoh: 7.5" required>
+                    <span class="helper-text">Rata-rata jam tidur Anda setiap malam</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="screen_time">Screen Time (jam per hari)</label>
+                    <input type="number" step="0.1" id="screen_time" name="screen_time" placeholder="Contoh: 5.0"
+                        required>
+                    <span class="helper-text">Total jam menatap layar HP/komputer</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="aktivitas">Aktivitas Harian</label>
+                    <div class="custom-select-wrapper">
+                        <select id="aktivitas" name="aktivitas" required>
+                            <option value="" disabled selected>Pilih tingkat aktivitas...</option>
+                            <option value="1">1 - Tidak Ada (Banyak rebahan)</option>
+                            <option value="2">2 - Ringan (Jalan santai, kerja meja)</option>
+                            <option value="3">3 - Sedang (Cukup aktif bergerak)</option>
+                            <option value="4">4 - Aktif (Olahraga rutin)</option>
+                            <option value="5">5 - Intensif (Pekerjaan fisik berat)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="kualitas_tidur">Kualitas Tidur</label>
+                    <div class="custom-select-wrapper">
+                        <select id="kualitas_tidur" name="kualitas_tidur" required>
+                            <option value="" disabled selected>Bagaimana tidur Anda?</option>
+                            <option value="1">1 - Sangat Buruk (Sering terbangun)</option>
+                            <option value="2">2 - Buruk (Sulit tidur, gelisah)</option>
+                            <option value="3">3 - Cukup (Biasa saja)</option>
+                            <option value="4">4 - Baik (Tidur nyenyak)</option>
+                            <option value="5">5 - Sangat Baik (Bangun segar)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label for="komunikasi">Jumlah Interaksi Sosial</label>
+                    <input type="number" id="komunikasi" name="komunikasi" placeholder="Contoh: 15" required>
+                    <span class="helper-text">Perkiraan jumlah orang yang Anda ajak komunikasi hari ini</span>
+                </div>
+
+                <div class="input-group full-width">
+                    <label for="cerita">Tempat Cerita (Opsional)</label>
+                    <textarea id="cerita" name="cerita" placeholder="Ceritakan keluh kesah, beban pikiran, atau kebahagiaan Anda hari ini..." style="min-height: 100px; padding: 1rem; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); font-family: inherit; background: var(--input-bg); resize: vertical;"></textarea>
+                    <span class="helper-text">AI akan membaca cerita Anda untuk memberikan analisis akar stres dan saran yang lebih mendalam.</span>
+                </div>
+
+                <div class="form-actions full-width">
+                    <button type="submit" id="submit-btn" class="btn-primary">
+                        <span class="btn-text">Analisis Sekarang</span>
+                        <div class="loader" id="btn-loader"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <section id="result-section" class="result-container hidden">
+            <div class="glass-panel result-panel">
+                <h2>Hasil Prediksi</h2>
+
+                <div class="stress-level-card" id="stress-card">
+                    <h3 id="stress-label">Sedang</h3>
+                    <p class="stress-desc" id="stress-desc">Tingkat stres Anda berada di level sedang. Pertahankan
+                        keseimbangan hidup Anda.</p>
+                </div>
+
+
+                <div id="analysis-box" class="analysis-box hidden">
+                    <div class="analysis-grid">
+                        <div class="analysis-card why">
+                            <h4><span class="icon">🔍</span> Penjelasan</h4>
+                            <ul id="penjelasan-list"></ul>
+                        </div>
+                        <div class="analysis-card action">
+                            <h4><span class="icon">💡</span> Rekomendasi</h4>
+                            <ul id="saran-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="probability-section">
+                    <h4>Probabilitas</h4>
+                    <div class="prob-bars" id="prob-bars-container">
+
+                    </div>
+                </div>
+
+                <button id="reset-btn" class="btn-secondary">Mulai Ulang</button>
+            </div>
+        </section>
+        
+        <!-- Cookie Consent Banner -->
+        <div id="cookie-banner" class="glass-panel cookie-banner hidden">
+            <p>Kami menggunakan cookies untuk mengingat preferensi Anda dan memberikan notifikasi pengingat harian. Apakah Anda mengizinkan penggunaan cookies dan notifikasi?</p>
+            <div class="cookie-actions">
+                <button id="accept-cookies" class="btn-primary" style="margin-top: 0; font-size: 0.9rem; padding: 0.5rem 1rem;">Setuju & Izinkan</button>
+                <button id="decline-cookies" class="btn-secondary" style="margin-top: 0; font-size: 0.9rem; padding: 0.5rem 1rem;">Tolak</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
